@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<MeOSListDefinition version="5.0">
+<ListName>Résultats ligne au score - par circuit</ListName>
+<ListOrigin>meos-recipes</ListOrigin>
+<UID>A-161559244167342151B4289510504</UID>
+<SortOrder>CustomSort</SortOrder>
+<ListType>RunnerGlobal</ListType>
+<SubListType>None</SubListType>
+<ResultModule>ligne-score-circuit</ResultModule>
+<MeOSResultCalculationSet>
+<Name>Ligne au score - classement par circuit</Name>
+<Tag>ligne-score-circuit</Tag>
+<Origin>meos-recipes</Origin>
+<Date>2026-12-01 08:22:23</Date>
+<Rule name="RunnerPoints">
+<Method>valeur = 1;&#13;&#10;n = CardPunches.size();&#13;&#10;for (i = 0; i &lt; n; i++) { p[i] = CardPunches[i]; t[i] = CardTimes[i]; }&#13;&#10;for (i = 1; i &lt; n; i++) {&#13;&#10;  for (j = i; j &gt; 0; j--) {&#13;&#10;    if (t[j-1] &gt; t[j]) {&#13;&#10;      x = t[j]; t[j] = t[j-1]; t[j-1] = x;&#13;&#10;      x = p[j]; p[j] = p[j-1]; p[j-1] = x;&#13;&#10;    } else {&#13;&#10;      j = 0;&#13;&#10;    }&#13;&#10;  }&#13;&#10;}&#13;&#10;m = Course.size();&#13;&#10;for (k = 0; k &lt;= m; k++) { prev[k] = 0; cur[k] = 0; }&#13;&#10;for (i = 0; i &lt; n; i++) {&#13;&#10;  cur[0] = 0;&#13;&#10;  for (k = 1; k &lt;= m; k++) {&#13;&#10;    if (p[i] == Course[k-1]) {&#13;&#10;      cur[k] = prev[k-1] + 1;&#13;&#10;    } else {&#13;&#10;      cur[k] = prev[k];&#13;&#10;      if (cur[k-1] &gt; cur[k]) { cur[k] = cur[k-1]; }&#13;&#10;    }&#13;&#10;  }&#13;&#10;  for (k = 0; k &lt;= m; k++) { prev[k] = cur[k]; }&#13;&#10;}&#13;&#10;return prev[m] * valeur;&#13;&#10;</Method>
+</Rule>
+<Rule name="RunnerScore">
+<Method>if (ComputedStatus == StatusOK) {&#13;&#10;  return CourseId * 100000000 + (999 - ComputedPoints) * 100000 + ComputedTime;&#13;&#10;}&#13;&#10;return CourseId * 100000000 + 99999999;&#13;&#10;</Method>
+</Rule>
+<Rule name="RunnerStatus">
+<Method>if (Status == StatusMP) { return StatusOK; }&#13;&#10;return Status;&#13;&#10;</Method>
+</Rule>
+</MeOSResultCalculationSet>
+<Filter name="FilterResult"/>
+<Filter name="FilterNoCancel"/>
+<HeadFont scale="100" above="0">Arial</HeadFont>
+<SubHeadFont scale="100" above="0">Arial</SubHeadFont>
+<ListFont scale="100" above="0">Arial</ListFont>
+<SubListFont scale="100" above="0">Arial</SubListFont>
+<Head>
+<Line>
+<Block Type="CmpName">
+<Text>Resultat per bana - X</Text>
+<ResultModule>ligne-score-circuit</ResultModule>
+<Align BlockAlign="true">None</Align>
+</Block>
+</Line>
+<Line>
+<Block Type="CmpDate">
+<ResultModule>ligne-score-circuit</ResultModule>
+<Align BlockAlign="true">None</Align>
+</Block>
+</Line>
+</Head>
+<SubHead>
+<Line>
+<Block Type="RunnerCourse">
+<ResultModule>ligne-score-circuit</ResultModule>
+<Align BlockAlign="true">None</Align>
+</Block>
+<Block Type="String">
+<Text>Poäng</Text>
+<ResultModule>ligne-score-circuit</ResultModule>
+<Align BlockAlign="true">None</Align>
+</Block>
+<Block Type="String">
+<Text>Tid</Text>
+<ResultModule>ligne-score-circuit</ResultModule>
+<Align BlockAlign="true">None</Align>
+</Block>
+</Line>
+</SubHead>
+<List>
+<Line>
+<Block Type="RunnerPlace">
+<ResultModule>ligne-score-circuit</ResultModule>
+<Align BlockAlign="true">None</Align>
+</Block>
+<Block Type="RunnerName">
+<ResultModule>ligne-score-circuit</ResultModule>
+<Align BlockAlign="false">None</Align>
+</Block>
+<Block Type="ClassName">
+<ResultModule>ligne-score-circuit</ResultModule>
+<Align BlockAlign="false">None</Align>
+</Block>
+<Block Type="RunnerClub">
+<ResultModule>ligne-score-circuit</ResultModule>
+<Align BlockAlign="false">None</Align>
+</Block>
+<Block Type="RunnerRogainingPoint">
+<Text>X p.</Text>
+<ResultModule>ligne-score-circuit</ResultModule>
+<Align BlockAlign="true">Poäng</Align>
+</Block>
+<Block Type="RunnerTimeStatus">
+<ResultModule>ligne-score-circuit</ResultModule>
+<Align BlockAlign="true">Tid</Align>
+</Block>
+</Line>
+</List>
+<SubList>
+</SubList>
+</MeOSListDefinition>

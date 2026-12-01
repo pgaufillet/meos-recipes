@@ -1,0 +1,6 @@
+# Keep MeOS files byte-for-byte as exported
+*.xml -text
+*.meosxml -text
+*.csv -text
+
+*.md text eol=lf

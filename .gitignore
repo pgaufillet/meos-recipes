@@ -1,0 +1,5 @@
+# MeOS competition files may contain personal data: never commit them
+*.meos
+# OS files
+.DS_Store
+Thumbs.db
